@@ -1,0 +1,77 @@
+:root{
+  --primary:#d6336c;
+  --accent:#ff4081;
+  --muted:#666;
+  --container:1100px;
+  --radius:12px;
+  --bg:#f7f7fb;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#222}
+.container{width:90%;max-width:var(--container);margin:0 auto;padding:20px}
+.site-header{background:#fff;padding:18px 0;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+.site-header h1{margin:0;font-size:1.4rem;display:inline-block}
+.site-header .tagline{color:var(--muted);margin-top:4px}
+.nav{display:flex;gap:12px;align-items:center;float:right}
+.nav a{color:var(--primary);text-decoration:none;font-weight:600}
+.btn{padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-secondary{background:#fff;color:var(--primary);border:1px solid var(--primary)}
+.hero{height:52vh;background-image:linear-gradient(rgba(0,0,0,0.25),rgba(0,0,0,0.25)), url('images/hero.jpg');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center}
+.hero-inner h2{font-size:2rem;margin:0 0 8px}
+.section{padding:40px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.card img{width:100%;height:160px;object-fit:cover}
+.card h3{margin:12px;padding:0 12px;color:#6f42c1}
+.card p{padding:0 12px 18px;color:var(--muted)}
+.photo-gallery{display:flex;gap:12px;justify-content:center}
+.photo-gallery img{width:200px;height:130px;object-fit:cover;border-radius:8px}
+.site-footer{background:#222;color:#fff;padding:20px;margin-top:30px;text-align:center}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:9999}
+.modal[aria-hidden="false"]{display:flex}
+.modal-dialog{width:92%;max-width:520px;background:#fff;border-radius:12px;padding:18px;position:relative;box-shadow:0 12px 40px rgba(0,0,0,0.15)}
+.modal-close{position:absolute;right:12px;top:10px;background:transparent;border:0;font-size:22px;cursor:pointer}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9998}
+label{display:block;margin-top:12px;font-weight:600}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin-top:6px}
+.form-actions{display:flex;gap:8px;margin-top:14px}
+@media (max-width:600px){ .nav{float:none;justify-content:center;margin-top:8px} .hero{height:38vh} }
+
+/* ==== MODAL FIX (OPEN PROPERLY) ==== */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none; /* hidden by default */
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.5);
+  z-index: 9999;
+}
+
+.modal[aria-hidden="false"] {
+  display: flex; /* show modal when active */
+}
+
+.modal-dialog {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 10000; /* ensure form shows above backdrop */
+}
+
+.modal-close {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #d6336c;
+}
